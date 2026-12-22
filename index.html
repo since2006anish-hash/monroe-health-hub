@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monroe Health Hub</title>
+  <link href="style.css" rel="stylesheet">
+  <script type="module" src="./app.js"></script>
+</head>
+
+<!--top of the page-->
+<body id="home">
+  <section id="intro">
+    <header class="hero-header">
+      <a class="brand" href="#home">Monroe Health Hub</a>
+
+      <nav>
+        <a href="#directory">Find Care</a>
+        <a href="#help">How to Use</a>
+        <a href="#submit">Suggest a Resource</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <div class="hero-text">
+      <h1>Find healthcare<br>in Monroe.</h1>
+      <p class="hero-subtext">Local clinics, mental health support, chronic care, and financial aid info in one place.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section id="directory">
+      <!--crisis banner-->
+      <div class="crisis_banner">
+        <p>
+          <strong>Need immediate help?</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7
+          free &amp; confidential) or dial <strong>911</strong> for medical emergencies.
+        </p>
+      </div>
+
+      <h2>Local care directory</h2>
+
+      <!-- select one option of category -->
+      <form id="search">
+        <label for="search_box">Care category</label>
+        <select id="search_box">
+          <option value="">All categories</option>
+          <option value="Mental Health">Mental Health</option>
+          <option value="Chronic Illness">Chronic Illness</option>
+          <option value="Primary Care">Primary Care</option>
+          <option value="Children's and Women's Health">Children's and Women's Health</option>
+          <option value="Dental Care">Dental Care</option>
+          <option value="Urgent Care">Urgent Care</option>
+          <option value="Emergency Care">Emergency Care</option>
+          <option value="Rehabilitation and Physical Therapy">Rehabilitation and Physical Therapy</option>
+          <option value="Public Health and Wellness">Public Health and Wellness</option>
+        </select>
+        <button id="search_bar" type="submit">Search</button>
+      </form>
+
+      <!-- results count and container for matching facility cards -->
+      <p id="content"></p>
+      <div id="result"></div>
+    </section>
+
+    <!-- displays template in format -->
+    <template id="facility_template">
+      <article class="facility_card">
+        <span class="facility_category"></span>
+        <h3 class="facility_name"></h3>
+        <p class="facility_services"></p>
+        <p class="facility_aid"></p>
+        <p class="facility_address"></p>
+
+        <div class="card_links">
+          <a class="facility_phone"></a>
+          <a class="facility_website" target="_blank" >Facility details</a>
+        </div>
+      </article>
+    </template>
+
+    <!--displays the help section in output-->
+    <section id="help" class="content-box">
+      <h2>How to find care</h2>
+      <ol>
+        <li><strong>Browse.</strong> Go to the <a href="#directory">local care directory</a>.</li>
+        <li><strong>Select.</strong> Choose a category, such as Mental Health, and click Search.</li>
+        <li><strong>Review.</strong> Check each facility’s services, financial aid info, and address.</li>
+        <li><strong>Call.</strong> Use the listed number to ask questions or book a visit.</li>
+      </ol>
+    </section>
+
+    <!--template for adding new health facilities-->
+    <section id="submit" class="content-box">
+      <h2>Suggest a Local Resource</h2>
+      <p class="section-intro">Any health facility in Ouachita Parish we missed? Add it below to preview it in the
+        directory.</p>
+
+        <!--form for adding new health facility-->
+      <form id="addResourceForm">
+        <div>
+          <label for="clinicName">Clinic or Program Name:</label>
+          <input type="text" id="clinicName" required>
+        </div>
+
+        <div>
+          <label for="clinicCategory">Category:</label>
+          <select id="clinicCategory" required>
+            <option value="">Select a category</option>
+            <option value="Mental Health">Mental Health</option>
+            <option value="Chronic Illness">Chronic Illness</option>
+            <option value="Primary Care">Primary Care</option>
+            <option value="Children's and Women's Health">Children's and Women's Health</option>
+            <option value="Dental Care">Dental Care</option>
+            <option value="Urgent Care">Urgent Care</option>
+            <option value="Emergency Care">Emergency Care</option>
+            <option value="Rehabilitation and Physical Therapy">Rehabilitation and Physical Therapy</option>
+            <option value="Public Health and Wellness">Public Health and Wellness</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="clinicAddress">Address:</label>
+          <input type="text" id="clinicAddress" required>
+        </div>
+
+        <div>
+          <label for="clinicPhone">Phone Number:</label>
+          <input type="tel" id="clinicPhone" placeholder="3184567890" pattern="[0-9]{10}" required>
+        </div>
+
+        <div>
+          <label for="clinicServices">Services Offered (separate with commas):</label>
+          <textarea id="clinicServices" rows="3" required></textarea>
+        </div>
+
+        <div>
+          <label for="clinicAid">Financial Aid / Payment Summary:</label>
+          <input type="text" id="clinicAid" placeholder="e.g., Sliding-scale discount & payment plans" required>
+        </div>
+
+        <div>
+          <label for="website">Website link:</label>
+          <input type="url" id="website" placeholder="https://example.org" required>
+        </div>
+
+        <button id="submitted" type="submit">Add to Directory</button>
+        <p id="formFeedback"></p>
+      </form>
+    </section>
+
+    <!--about the page-->
+    <section id="about" class="content-box">
+      <h2>About Monroe Health Hub</h2>
+
+      <img class="about-photo"
+        src="https://www.ochsnerlsuhs.org/content/uploads/_1200x630_crop_center-center_82_none/2019-Ochsner-Exterior-Monroe-720x497-a22e2eb1-7da2-4d0e-9894-9dbb110729c7.jpg?mtime=1602780704"
+        alt="Exterior of Ochsner LSU Health in Monroe">
+
+      <p>Finding mental health support or ongoing care for a chronic illness in Monroe can mean searching several
+        websites just to find the right phone number. We created Monroe Health Hub so you can find local clinics, see
+        what services and financial aid they offer, and decide whom to call.</p>
+    </section>
+
+    <!--for your answer question-->
+    <section id="faq" class="content-box">
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>Why do I see only four facilities at first?</summary>
+        <p>The directory starts with four sample facilities. To see the full list or your desired category, choose categories that you like to explore and click
+          Search.</p>
+      </details>
+
+      <details>
+        <summary>How do I book an appointment?</summary>
+        <p>Call the number on the facility’s card or visit the clinic website. The clinic can tell you which appointments are available and help you
+          book a visit.</p>
+      </details>
+
+      <details>
+        <summary>How do I know if a clinic accepts my insurance or offers financial aid?</summary>
+        <p>Check the financial aid summary on each facility’s card, then call the clinic to ask about sliding-scale
+          discounts, payment plans, or your specific insurance plan.</p>
+      </details>
+
+      <details>
+        <summary>Why did my search show no results?</summary>
+        <p>Select a category from the dropdown menu and click Search, or choose All categories to view every listed
+          facility.</p>
+      </details>
+    </section>
+  </main>
+
+  <!--footer of page-->
+  <footer class="site-footer">
+    <p><strong>Monroe Health Hub</strong> — Community Health Resource Directory for Ouachita Parish, LA</p>
+    <p class="footer-note">Information is provided for community guidance; please call clinics directly to confirm hours
+      and eligibility.</p>
+  </footer>
+
+</body>
+</html>
